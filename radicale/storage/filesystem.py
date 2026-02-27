@@ -54,9 +54,9 @@ def open(path, mode="r"):
     # On exit
     if GIT_REPOSITORY and mode == "w":
         path = os.path.relpath(abs_path, FOLDER)
-        GIT_REPOSITORY.stage([path])
+        GIT_REPOSITORY.get_worktree().stage([path])
         committer = config.get("git", "committer")
-        GIT_REPOSITORY.do_commit(
+        GIT_REPOSITORY.get_worktree().commit(
             path.encode("utf-8"), committer=committer.encode("utf-8"))
 # pylint: enable=W0622
 
